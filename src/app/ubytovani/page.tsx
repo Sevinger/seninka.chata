@@ -56,7 +56,7 @@ export default function Ubytovani() {
         <h2 className="text-[clamp(3rem,6vw,6.4rem)] font-normal leading-[0.9] tracking-[-0.04em]">Fotogalerie</h2>
         <p className="mt-5 text-base text-kura-svetly">Kliknutím fotku zvětšíte. Mezi snímky se dá přecházet šipkami.</p>
         <Galerie fotky={galerie.filter((fotka) => fotka.src)} className="mt-14" />
-        <figure className="mt-16 border-t border-kura/15 pt-10 sm:mt-24">
+        <figure id="zimni-film" className="mt-16 border-t border-kura/15 pt-10 sm:mt-24">
           <figcaption className="mb-6">
             <h3 id="zimni-video-nadpis" className="text-[clamp(2rem,4vw,3.8rem)] leading-tight">{zimniVideo.nadpis}</h3>
             <p className="mt-2 text-kura-svetly">{zimniVideo.popis}</p>

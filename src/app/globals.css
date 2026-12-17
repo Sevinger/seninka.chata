@@ -153,19 +153,7 @@
   display: none;
 }
 
-/* Keep the complete mobile hero action visible on short phone screens. */
-@media (max-width: 39.99rem) and (max-height: 43.75rem) {
-  .hero-media-panel {
-    height: 36svh;
-    min-height: 14rem;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .hero-video {
-    display: none;
-  }
-
   html {
     scroll-behavior: auto;
   }
@@ -177,3 +165,56 @@
     transition-duration: 0.001ms !important;
   }
 }
+
+/* Filmový úvod: kresba je dekorace, ne skutečná trasa ani vrstevnice. */
+.seninka-hero-stage {
+  height: clamp(14rem, 42svh, 29rem);
+}
+
+.seninka-hero-shade {
+  background: linear-gradient(180deg, #171b18ba, transparent 38%, transparent 58%, #171b18ad);
+}
+
+.seninka-hero-video {
+  transition: opacity .55s ease-out;
+}
+
+.seninka-hero-map {
+  inset: auto -4% -24% auto;
+  width: min(81%, 47rem);
+  opacity: .63;
+  filter: drop-shadow(0 1px 5px #171b18);
+}
+
+.seninka-map-contour {
+  stroke: currentColor;
+  stroke-width: .8;
+  opacity: .45;
+}
+
+.seninka-map-trail {
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+@media (min-width: 40rem) {
+  .seninka-hero-stage { height: auto; }
+  .seninka-hero-shade {
+    background: linear-gradient(180deg, #171b18bb, transparent 24%, transparent 65%, #171b18b5),
+      linear-gradient(90deg, #171b18ee 0%, #171b18ac 35%, transparent 81%);
+  }
+  .seninka-hero-map { bottom: 1%; right: 0; width: min(54%, 49rem); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .seninka-hero-copy { animation: seninka-copy-in .7s ease-out both; }
+  .seninka-map-trail {
+    stroke-dasharray: 1;
+    animation: seninka-draw 1.45s .2s ease-out both;
+  }
+  .seninka-map-marker { animation: seninka-marker-in .4s 1.4s ease-out both; }
+}
+
+@keyframes seninka-copy-in { from { transform: translateY(12px); } to { transform: translateY(0); } }
+@keyframes seninka-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes seninka-marker-in { from { opacity: 0; } to { opacity: 1; } }
