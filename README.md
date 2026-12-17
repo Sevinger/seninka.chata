@@ -19,10 +19,9 @@ Aktuální seznam kdykoli vypíšete příkazem:
 npm run check-obsah
 ```
 
-Fotky od majitele už dorazily a jsou na webu (13 fotek — exteriér, obývák
-s krbem, kuchyně, koupelna, tři ložnice, výhled do okolí). Chybí ještě jen
-zimní záběr a detail zahrady s grilem — místa pro ně jsou v galerii
-připravená, doplní se stejným způsobem přes `src/lib/content.ts`.
+Galerie používá optimalizované WebP fotky, včetně tří zimních záběrů a
+opravených fotek ložnic. Na stránce O ubytování je také zimní video na
+vyžádání. Chybí detail zahrady s grilem; volné místo se hostům nezobrazuje.
 
 Zatím čekáme na:
 

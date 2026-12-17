@@ -6,7 +6,7 @@ import { HlavickaStranky } from "@/components/hlavicka-stranky";
 import { PruhPoptavka } from "@/components/pruh-poptavka";
 import { Rozcestnik } from "@/components/rozcestnik";
 import { VybaveniSeznam } from "@/components/vybaveni-seznam";
-import { dispozice, galerie, okoli, parametry, rozcestnik, vybaveni } from "@/lib/content";
+import { dispozice, galerie, okoli, parametry, rozcestnik, vybaveni, zimniVideo } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "O ubytování",
@@ -55,7 +55,23 @@ export default function Ubytovani() {
       <section className={`${obal} py-24 sm:py-36`}>
         <h2 className="text-[clamp(3rem,6vw,6.4rem)] font-normal leading-[0.9] tracking-[-0.04em]">Fotogalerie</h2>
         <p className="mt-5 text-base text-kura-svetly">Kliknutím fotku zvětšíte. Mezi snímky se dá přecházet šipkami.</p>
-        <Galerie fotky={galerie} className="mt-14" />
+        <Galerie fotky={galerie.filter((fotka) => fotka.src)} className="mt-14" />
+        <figure className="mt-16 border-t border-kura/15 pt-10 sm:mt-24">
+          <figcaption className="mb-6">
+            <h3 id="zimni-video-nadpis" className="text-[clamp(2rem,4vw,3.8rem)] leading-tight">{zimniVideo.nadpis}</h3>
+            <p className="mt-2 text-kura-svetly">{zimniVideo.popis}</p>
+          </figcaption>
+          <video
+            aria-labelledby="zimni-video-nadpis"
+            className="aspect-video w-full max-w-5xl bg-smrk"
+            controls
+            playsInline
+            preload="none"
+            poster={zimniVideo.poster}
+          >
+            <source src={zimniVideo.src} type="video/mp4" />
+          </video>
+        </figure>
       </section>
 
       <section className="bg-papir py-24 sm:py-32">

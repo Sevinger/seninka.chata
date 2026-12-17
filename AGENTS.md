@@ -55,9 +55,10 @@ zůstat jen u dvou věcí, které jsou funkční, ne dekorativní: tyč rozcestn
 
 ## Fotky
 
-13 fotek od klienta je v `public/fotky/` (WebP, viz `content.ts`). Chybí ještě
-jen zimní záběr a detail zahrady/grilu — jejich sloty (`zahrada`, `zima`)
-zůstávají `src: null`, dokud majitel nedodá.
+Optimalizované fotky jsou v `public/fotky/` (WebP, viz `content.ts`).
+Chybí detail zahrady/grilu: slot `zahrada` má `src: null` a ve veřejné
+galerii se skrývá, dokud majitel fotku nedodá. Zimní video je v
+`public/video/seninka-zima.mp4` a přehrává se na stránce /ubytovani.
 
 `Fotka` s `src: null` vykreslí navržený placeholder ve správném poměru stran —
 layout se doplněním fotky nemění. Placeholder má `bezPopisku`, když nad ním

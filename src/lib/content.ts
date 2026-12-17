@@ -158,8 +158,8 @@ export const vybaveni: Vybavena[] = [
  *
  * Dokud je `src` prázdné (`null`), ukáže se na jeho místě označené prázdné
  * pole se správným poměrem stran — rozvržení webu se tím nerozhodí a po
- * doplnění fotky se nic nepředělává. Aktuálně chybí jen zimní záběr a detail
- * zahrady/grilu — obojí majitel ještě nedodal.
+ * doplnění fotky se nic nepředělává. Zimní záběry jsou doplněné, chybí ještě detail
+ * zahrady/grilu.
  *
  * `alt` je popis pro čtečky pro nevidomé a pro Google. Nechte ho vyplněný.
  */
@@ -183,6 +183,20 @@ export const fotkaHero: Fotka = {
  * Celá galerie. Homepage z ní bere prvních `POCET_NA_HOME` fotek (viz níže) do
  * klikací ukázky, `/ubytovani` zobrazuje celou.
  */
+const zimniChata: Fotka = {
+  id: "zima",
+  alt: "Čelní pohled na Chatu Seninka se zasněženou střechou",
+  pomer: "3/2",
+  src: "/fotky/chata-v-zime.webp",
+};
+
+export const zimniVideo = {
+  nadpis: "Chata Seninka v zimě",
+  popis: "Krátký letecký pohled na zasněženou chatu a okolní údolí.",
+  poster: "/fotky/chata-v-zime-shora.webp",
+  src: "/video/seninka-zima.mp4",
+} as const;
+
 export const galerie: Fotka[] = [
   {
     id: "exterier-1",
@@ -190,6 +204,7 @@ export const galerie: Fotka[] = [
     pomer: "4/3",
     src: "/fotky/exterier-1.webp",
   },
+  zimniChata,
   {
     id: "obyvak-1",
     alt: "Obývací pokoj s jídelním stolem a pohledem do kuchyně",
@@ -250,8 +265,19 @@ export const galerie: Fotka[] = [
     pomer: "4/3",
     src: "/fotky/okoli-vyhled.webp",
   },
+  {
+    id: "zima-shora",
+    alt: "Chata v zimě z výšky s jehličnany a hřebeny v pozadí",
+    pomer: "4/3",
+    src: "/fotky/chata-v-zime-shora.webp",
+  },
+  {
+    id: "zimni-udoli",
+    alt: "Zasněžené údolí Nové Seninky z ptačí perspektivy",
+    pomer: "4/3",
+    src: "/fotky/zimni-udoli.webp",
+  },
   { id: "zahrada", alt: "Zahrada s grilem", pomer: "3/2", src: null },
-  { id: "zima", alt: "Chata v zimě", pomer: "4/3", src: null },
 ];
 
 /** Kolik fotek z galerie se ukáže v klikací ukázce na úvodní stránce. */
