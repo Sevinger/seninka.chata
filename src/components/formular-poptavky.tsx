@@ -100,11 +100,11 @@ export function FormularPoptavky({ doruceni }: { doruceni: "primo" | "email" | "
         <p className="mt-2 text-sm text-kura-svetly">Cena ani výběr termínu nepotvrzují dostupnost.</p>
       </div>
       {!dorucuje ? <p role="status" className="text-sm text-kura-svetly">Online poptávky zatím nepřijímáme. Termín si můžete nezávazně propočítat.</p> :
-        krok===1 ? <button type="button" className={btn} onClick={()=>{setKontrola(true);if(noci)prejit(2);}}>Pokračovat ke kontaktu <ArrowRight size={17} aria-hidden/></button> :
+        krok===1 ? <button key="dalsi-krok" type="button" className={btn} onClick={e=>{e.preventDefault();setKontrola(true);if(noci)prejit(2);}}>Pokračovat ke kontaktu <ArrowRight size={17} aria-hidden/></button> :
         stav.stav==="mailto" && stav.mailto && odeslanyOtisk===otisk ? <>
           <p role="status" className="mb-3 text-sm text-kura-svetly">Poptávka je připravená, zatím není odeslaná.</p>
           <a className={btn} href={stav.mailto}>Otevřít připravený e-mail <ArrowRight size={17} aria-hidden/></a>
-        </> : <button type="submit" className={btn} disabled={odesilam}>{odesilam?"Zpracovávám…":doruceni==="email"?"Připravit poptávku e-mailem":"Odeslat nezávaznou poptávku"} <ArrowRight size={17} aria-hidden/></button>
+        </> : <button key="odeslat-poptavku" type="submit" className={btn} disabled={odesilam}>{odesilam?"Zpracovávám…":doruceni==="email"?"Připravit poptávku e-mailem":"Odeslat nezávaznou poptávku"} <ArrowRight size={17} aria-hidden/></button>
       }
     </form>
   );
