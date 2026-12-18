@@ -218,3 +218,47 @@
 @keyframes seninka-copy-in { from { transform: translateY(12px); } to { transform: translateY(0); } }
 @keyframes seninka-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @keyframes seninka-marker-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* Chapters borrow the rhythm of a lookout trail, not the UI of a booking portal. */
+.sen-chapter {
+  display: inline-flex;
+  align-items: center;
+  gap: .75rem;
+  color: inherit;
+  font: 500 .69rem var(--font-data);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+.sen-chapter::before { content: ""; width: 1.65rem; height: 1px; background: currentColor; opacity: .57; }
+.sen-index { color: #e9eee7; background: #2a332e; border-top: 1px solid #ffffff26; }
+.sen-index-grid { display:grid; grid-template-columns: repeat(3,minmax(0,1fr)); }
+.sen-index a {
+  display:flex;
+  align-items:center;
+  min-height: 3.3rem;
+  padding: .6rem .55rem;
+  border-inline-start: 1px solid #ffffff26;
+  color: inherit;
+  font: 500 clamp(.57rem,1.3vw,.72rem) var(--font-data);
+  letter-spacing:.09em;
+  text-transform:uppercase;
+  transition: background-color .24s;
+}
+.sen-index a:last-child { border-inline-end: 1px solid #ffffff26; }
+.sen-index a:hover { background:#ffffff15; }
+.sen-feature { background: radial-gradient(ellipse at 86% 28%, #47564a 0%, #2c3730 37%, #222b25 71%); }
+.sen-book-scene { background: radial-gradient(ellipse at 6% 1%, #dce5db 0%, transparent 58%), var(--color-kamen); }
+.sen-book-card { background:#fafaf7; border: 1px solid #34383426; box-shadow: 0 25px 80px #29382c12; }
+.sen-button { transition: background-color .24s, color .24s, transform .24s; }
+.sen-button:hover:not(:disabled) { transform: translateY(-2px); }
+.sen-button:active:not(:disabled) { transform: translateY(0); }
+@media (min-width:40rem) { .sen-index a { padding-inline: 1.15rem; } }
+@media (prefers-reduced-motion: no-preference) {
+  .sen-page-enter { animation: sen-page-in 280ms ease-out both; }
+  @supports (animation-timeline: view()) {
+    .sen-frame { animation: sen-frame-in linear both; animation-timeline: view(); animation-range: entry 0% cover 24%; }
+  }
+}
+@media (prefers-reduced-motion: reduce) { .sen-button:hover:not(:disabled) { transform: none; } }
+@keyframes sen-page-in { from { opacity:.78; } to { opacity:1; } }
+@keyframes sen-frame-in { from { clip-path: inset(6% 5% 3% 5%); opacity:.72; } to { clip-path: inset(0); opacity:1; } }

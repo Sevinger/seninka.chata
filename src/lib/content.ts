@@ -197,11 +197,6 @@ export const zimniVideo = {
   src: "/video/seninka-zima.mp4",
 } as const;
 
-export const heroSezony = [
-  { label: "Léto", obrazek: fotkaHero.src ?? "/fotky/hero.webp", video: "/video/seninka-hero-desktop.mp4", mobil: "/video/seninka-hero-mobile.mp4" },
-  { label: "Zima", obrazek: zimniVideo.poster, video: zimniVideo.src, mobil: null },
-] as const;
-
 export const galerie: Fotka[] = [
   {
     id: "exterier-1",
@@ -419,7 +414,6 @@ export const texty = {
   hero: {
     stitek: "Nová Seninka / Jeseníky",
     nadpis: "Na chvíli jen hory.",
-    film: "Pustit zimní film",
     detail: "Až 5 hostů / 2 ložnice / 2 500 Kč za noc",
     podnadpis:
       "Celá chata jen pro vás. Krb, zahrada, les za plotem a cesty do hor hned za dveřmi.",

@@ -1,7 +1,6 @@
 import Link from "next/link";
 
-import { Doplnit } from "@/components/doplnit";
-import { bookingUrl, kontakt, navigace, site } from "@/lib/content";
+import { kontakt, navigace, site } from "@/lib/content";
 
 export function SiteFooter() {
   const rok = new Date().getFullYear();
@@ -18,19 +17,17 @@ export function SiteFooter() {
           </p>
           <div className="space-y-2 text-sm text-kamen/72">
             <p>{site.misto}<br />{site.kraj}</p>
-            <p>{kontakt.email ? <a href={`mailto:${kontakt.email}`} className="hover:text-papir">{kontakt.email}</a> : <Doplnit co="e-mail" />}</p>
-            <p>{kontakt.telefon && kontakt.telefonHref ? <a href={`tel:${kontakt.telefonHref}`} className="hover:text-papir">{kontakt.telefon}</a> : <Doplnit co="telefon" />}</p>
+            {kontakt.email ? <p><a href={`mailto:${kontakt.email}`} className="hover:text-papir">{kontakt.email}</a></p> : null}
+            {kontakt.telefon && kontakt.telefonHref ? <p><a href={`tel:${kontakt.telefonHref}`} className="hover:text-papir">{kontakt.telefon}</a></p> : null}
           </div>
           <nav aria-label="Navigace v patičce">
             <ul className="space-y-2 text-sm text-kamen/72">
               {navigace.map((polozka) => <li key={polozka.href}><Link href={polozka.href} className="hover:text-papir">{polozka.label}</Link></li>)}
-              {bookingUrl ? <li><a href={bookingUrl} target="_blank" rel="noopener noreferrer" className="hover:text-papir">Booking.com</a></li> : null}
             </ul>
           </nav>
         </div>
         <div className="mt-16 flex flex-col gap-2 border-t border-kamen/12 pt-6 text-xs text-kamen/42 sm:flex-row sm:justify-between">
-          <p>© {rok} {kontakt.provozovatel ?? <Doplnit co="provozovatel" className="align-middle" />}</p>
-          <p>{site.url.replace("https://", "")}</p>
+          <p>© {rok} {kontakt.provozovatel ?? site.name}</p>
         </div>
       </div>
     </footer>

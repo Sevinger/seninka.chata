@@ -31,7 +31,7 @@ export default function Ubytovani() {
         <div className="space-y-24 sm:space-y-32">
           {dispozice.map((podlazi, index) => (
             <article key={podlazi.stitek} className="grid items-center gap-10 lg:grid-cols-2 lg:gap-20">
-              <Fotka fotka={fotografie[index]} pomer="4/3" sizes="(min-width: 1024px) 48vw, 92vw" className={index % 2 ? "lg:order-2" : ""} />
+              <Fotka fotka={fotografie[index]} pomer="4/3" sizes="(min-width: 1024px) 48vw, 92vw" className={index % 2 ? "sen-frame lg:order-2" : "sen-frame"} />
               <div>
                 <p className="text-sm text-kura/45">{podlazi.stitek}</p>
                 <h2 className="mt-4 text-[clamp(2.4rem,4.5vw,4.8rem)] font-normal leading-[0.94] tracking-[-0.035em]">{podlazi.nazev}</h2>
@@ -45,7 +45,7 @@ export default function Ubytovani() {
         </div>
       </section>
 
-      <section className="na-tmavem bg-smrk py-24 sm:py-32">
+      <section className="sen-feature na-tmavem bg-smrk py-24 sm:py-32">
         <div className={obal}>
           <h2 className="max-w-[10ch] text-[clamp(3rem,5.6vw,6rem)] font-normal leading-[0.9] tracking-[-0.04em] text-papir">Co na chatě najdete</h2>
           <VybaveniSeznam polozky={vybaveni} tmave className="mt-14" />
@@ -53,6 +53,7 @@ export default function Ubytovani() {
       </section>
 
       <section className={`${obal} py-24 sm:py-36`}>
+        <p className="sen-chapter mb-5">Chata / Obrazem</p>
         <h2 className="text-[clamp(3rem,6vw,6.4rem)] font-normal leading-[0.9] tracking-[-0.04em]">Fotogalerie</h2>
         <p className="mt-5 text-base text-kura-svetly">Kliknutím fotku zvětšíte. Mezi snímky se dá přecházet šipkami.</p>
         <Galerie fotky={galerie.filter((fotka) => fotka.src)} className="mt-14" />

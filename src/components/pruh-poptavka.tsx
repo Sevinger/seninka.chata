@@ -1,16 +1,11 @@
-import { ArrowRight, ExternalLink } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 import { Tlacitko } from "@/components/tlacitko";
-import { bookingUrl, cenaText, cena } from "@/lib/content";
+import { cenaText, cena } from "@/lib/content";
 
-/**
- * The closing band, repeated at the foot of every page. Direct enquiry is the
- * primary path — it costs the owner nothing — with Booking.com offered beside
- * it for visitors who would rather book somewhere they already have an account.
- */
 export function PruhPoptavka({
   nadpis = "Máte termín? Napište nám.",
-  text = "Poptávka jde přímo majiteli. Odpovíme obvykle do druhého dne a domluvíme se bez provize.",
+  text = "Vyberte termín a zjistěte orientační cenu pobytu. Dostupnost potvrdí provozovatel.",
 }: {
   nadpis?: string;
   text?: string;
@@ -34,15 +29,10 @@ export function PruhPoptavka({
               </p>
               <div className="mt-5 flex flex-wrap gap-3">
                 <Tlacitko href="/objednavky">
-                  Poptat termín
+                  Vybrat termín
                   <ArrowRight size={17} aria-hidden />
                 </Tlacitko>
-                {bookingUrl ? (
-                  <Tlacitko href={bookingUrl} varianta="vedlejsi-tmave" externi>
-                    Booking.com
-                    <ExternalLink size={16} aria-hidden />
-                  </Tlacitko>
-                ) : null}
+
               </div>
             </div>
           </div>

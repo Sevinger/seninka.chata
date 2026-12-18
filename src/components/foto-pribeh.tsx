@@ -29,6 +29,7 @@ export function FotoPribeh({
       <div aria-hidden className="absolute inset-0 bg-[linear-gradient(90deg,rgba(22,25,23,.78)_0%,rgba(22,25,23,.26)_62%,rgba(22,25,23,.08)_100%),linear-gradient(0deg,rgba(22,25,23,.52),transparent_55%)]" />
       <motion.div style={{ y: textY }} className="relative mx-auto flex min-h-[78svh] max-w-[92rem] items-center px-5 py-28 sm:px-8 lg:px-12">
         <div className="max-w-[48rem]">
+          <p className="sen-chapter mb-5 text-papir">Údolí / Kralický Sněžník</p>
           <h2 className="max-w-[12ch] text-[clamp(3.2rem,7.2vw,7.8rem)] font-normal leading-[0.88] tracking-[-0.04em] text-papir">
             {nadpis}
           </h2>

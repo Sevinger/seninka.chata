@@ -29,7 +29,7 @@ export function FotoPas({ fotky }: { fotky: readonly Fotka[] }) {
     const karta = pas?.querySelector<HTMLElement>("[data-foto-karta]");
     if (!pas || !karta) return;
     const gap = Number.parseFloat(getComputedStyle(pas).columnGap) || 0;
-    pas.scrollBy({ left: carouselStep({ cardWidth: karta.offsetWidth, gap }, smer), behavior: "smooth" });
+    pas.scrollBy({ left: carouselStep({ cardWidth: karta.offsetWidth, gap }, smer), behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
   };
   const posunoutLightbox = useCallback((smer: -1 | 1) => setAktivniIndex((index) => index === null ? null : (index + smer + dostupne.length) % dostupne.length), [dostupne.length]);
   const zavritLightbox = useCallback(() => setAktivniIndex(null), []);

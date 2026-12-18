@@ -175,3 +175,12 @@ Skript vybere úvodní letecký záběr, vytvoří vratnou smyčku a exportuje M
 s rychlým startem pro web. `public/fotky/hero.webp` slouží jako poster a jako
 náhrada při vypnutých animacích nebo zablokovaném autoplay. Původní velké
 video se do repozitáře nikdy nepřidává.
+
+### Poptávky pobytu a budoucí Booking.com
+
+- `/objednavky` umí výběr příjezdu, odjezdu a 1–5 hostů a spočítá orientační cenu z ceny chaty za noc. České datum a rozsah termínu se validují i na serveru. Bez adresy příjemce stránka nabízí pouze propočet; nesbírá kontakt a netvrdí, že byl termín rezervován.
+- Pro odesílání nastavte `POPTAVKY_KOMU`, `POPTAVKY_ODESILATEL` na ověřené doméně a `RESEND_API_KEY`. S pouhým příjemcem vznikne jen předvyplněný e-mail v poštovní aplikaci hosta. Před veřejným spuštěním ověřte doručení do cílové schránky a potvrďte s provozovatelem, kdo hlídá obsazenost.
+- Jakmile majitel dodá přesnou adresu své nabídky, nastavte `bookingUrl` v `src/lib/content.ts`. Stránka poptávky přidá odkaz na správnou nabídku Booking.com, neoznačí tím termíny za volné.
+- Pro okamžité rezervace použijte jedno místo, které autoritativně řídí dostupnost webu i Bookingu (schválený channel manager / PMS s rezervačním widgetem). Nespoléhejte na pouhý odkaz ani na zpožděný iCal k potvrzení termínu. Žádné skutečné rezervace nejsou v této verzi automaticky potvrzené.
+
+Úvodní animaci tvoří jednorázový ztišený záběr kratší než pět sekund. Při omezení pohybu je nahrazený fotkou. Celý zimní film zůstává mezi fotkami s vlastním přehrávačem.

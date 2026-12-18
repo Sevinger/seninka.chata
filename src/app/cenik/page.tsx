@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Check } from "lucide-react";
 
-import { Doplnit } from "@/components/doplnit";
 import { HlavickaStranky } from "@/components/hlavicka-stranky";
 import { NadpisSekce } from "@/components/nadpis-sekce";
 import { PruhPoptavka } from "@/components/pruh-poptavka";
@@ -23,9 +22,10 @@ const casyAPodminky = [
   { nazev: "Nejkratší pobyt", hodnota: podminky.minimalniPobyt, klic: "min. pobyt" },
   { nazev: "Kauce", hodnota: podminky.kauce, klic: "kauce" },
   { nazev: "Storno podmínky", hodnota: podminky.storno, klic: "storno" },
-];
+].filter(radek=>radek.hodnota);
 
 export default function Cenik() {
+  const potvrzenaPravidla=pravidla.filter(p=>p.potvrzeno && p.detail);
   return (
     <>
       <HlavickaStranky stitek={texty.cenik.stitek} nadpis={texty.cenik.nadpis}>
@@ -76,11 +76,8 @@ export default function Cenik() {
               </ul>
             ) : (
               <div className="mt-10 border-t border-kura/12 pt-6">
-                <Doplnit co="co je v ceně" />
                 <p className="mt-4 max-w-md text-[0.9375rem] leading-relaxed text-kura-svetly">
-                  Seznam doplníme, jakmile ho od majitele budeme mít — energie,
-                  povlečení, ručníky, dřevo do krbu a podobně. Nic si tu
-                  nevymýšlíme.
+                  Co přesně je v ceně, upřesní provozovatel před potvrzením pobytu.
                 </p>
               </div>
             )}
@@ -88,7 +85,7 @@ export default function Cenik() {
 
           <Reveal delay={0.08}>
             <NadpisSekce stitek="Podmínky" nadpis="Časy a podmínky pobytu" />
-            <dl className="mt-10">
+            {casyAPodminky.length ? <dl className="mt-10">
               {casyAPodminky.map((radek) => (
                 <div
                   key={radek.nazev}
@@ -96,11 +93,11 @@ export default function Cenik() {
                 >
                   <dt className="text-[0.9375rem] text-kura">{radek.nazev}</dt>
                   <dd className="udaj text-[0.9375rem] text-smrk">
-                    {radek.hodnota ?? <Doplnit co={radek.klic} />}
+                    {radek.hodnota}
                   </dd>
                 </div>
               ))}
-            </dl>
+            </dl> : <p className="mt-5 text-kura-svetly">Časy příjezdu a odjezdu a další podmínky upřesní provozovatel před potvrzením pobytu.</p>}
           </Reveal>
         </div>
       </section>
@@ -117,7 +114,7 @@ export default function Cenik() {
         </Reveal>
 
         <ul className="mt-12 grid gap-x-14 sm:grid-cols-2">
-          {pravidla.map((pravidlo, i) => (
+          {potvrzenaPravidla.map((pravidlo, i) => (
             <li key={pravidlo.nazev}>
               <Reveal delay={i * 0.05}>
                 <div className="border-t border-kura/12 py-6">
@@ -125,11 +122,7 @@ export default function Cenik() {
                     {pravidlo.nazev}
                   </h3>
                   <div className="mt-2 text-[0.9375rem] leading-relaxed text-kura-svetly">
-                    {pravidlo.potvrzeno && pravidlo.detail ? (
-                      pravidlo.detail
-                    ) : (
-                      <Doplnit co={pravidlo.nazev.toLowerCase()} />
-                    )}
+                    {pravidlo.detail}
                   </div>
                 </div>
               </Reveal>
@@ -140,7 +133,7 @@ export default function Cenik() {
 
       <PruhPoptavka
         nadpis="Cena sedí? Napište termín."
-        text="Poptávka jde přímo majiteli, bez provize. Odpovíme obvykle do druhého dne."
+        text="Spočítejte si orientační cenu pro vybrané dny."
       />
     </>
   );

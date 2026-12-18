@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 type Varianta = "hlavni" | "vedlejsi" | "vedlejsi-tmave";
 
 const zaklad =
-  "inline-flex items-center justify-center gap-2.5 rounded-[2px] px-6 py-3.5 text-[0.9375rem] font-medium transition-colors duration-200";
+  "sen-button inline-flex items-center justify-center gap-2.5 rounded-[2px] px-6 py-3.5 text-[0.9375rem] font-medium transition-colors duration-200";
 
 const varianty: Record<Varianta, string> = {
   // The only saturated thing on the page — reserved for "go here next".

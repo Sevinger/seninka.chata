@@ -2,7 +2,9 @@
 
 import { Resend } from "resend";
 
-import { kontakt, site } from "@/lib/content";
+import { cena, kontakt, site } from "@/lib/content";
+
+import { dnesVChate, vyhodnotPobyt } from "@/lib/pobyt";
 
 export type StavPoptavky = {
   stav: "cekam" | "odeslano" | "mailto" | "chyba";
@@ -22,11 +24,6 @@ function jeEmail(hodnota: string) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(hodnota);
 }
 
-/** today in the visitor's local calendar terms, as the YYYY-MM-DD the input emits */
-function dnes() {
-  return new Date().toISOString().slice(0, 10);
-}
-
 export async function odeslatPoptavku(
   _predchozi: StavPoptavky,
   formData: FormData
@@ -40,27 +37,16 @@ export async function odeslatPoptavku(
   const jmeno = ocisti(formData.get("jmeno"), MAX.jmeno);
   const email = ocisti(formData.get("email"), MAX.email);
   const telefon = ocisti(formData.get("telefon"), MAX.telefon);
-  const prijezd = ocisti(formData.get("prijezd"), 10);
-  const odjezd = ocisti(formData.get("odjezd"), 10);
-  const osoby = ocisti(formData.get("osoby"), 2);
+  const prijezd = ocisti(formData.get("prijezd"), 30);
+  const odjezd = ocisti(formData.get("odjezd"), 30);
+  const osoby = ocisti(formData.get("osoby"), 10);
   const zprava = ocisti(formData.get("zprava"), MAX.zprava);
 
   // Server-side validation. The browser checks the same rules first, but a
   // form post can always arrive without ever touching that markup.
-  const chybyPoli: Record<string, string> = {};
+  const { chybyPoli, noci } = vyhodnotPobyt(prijezd, odjezd, osoby, dnesVChate());
   if (jmeno.length < 2) chybyPoli.jmeno = "Uveďte prosím jméno.";
   if (!jeEmail(email)) chybyPoli.email = "Zkontrolujte prosím e‑mail.";
-  if (!prijezd) chybyPoli.prijezd = "Vyberte datum příjezdu.";
-  else if (prijezd < dnes()) chybyPoli.prijezd = "Datum příjezdu už je minulé.";
-  if (!odjezd) chybyPoli.odjezd = "Vyberte datum odjezdu.";
-  else if (prijezd && odjezd <= prijezd) {
-    chybyPoli.odjezd = "Odjezd musí být až po příjezdu.";
-  }
-
-  const pocetOsob = Number(osoby);
-  if (!osoby || Number.isNaN(pocetOsob) || pocetOsob < 1 || pocetOsob > 5) {
-    chybyPoli.osoby = "Chata je pro 1 až 5 osob.";
-  }
 
   if (Object.keys(chybyPoli).length > 0) {
     return {
@@ -77,12 +63,14 @@ export async function odeslatPoptavku(
     `Příjezd: ${prijezd}`,
     `Odjezd: ${odjezd}`,
     `Počet osob: ${osoby}`,
+    `Počet nocí: ${noci}`,
+    `Orientační cena ubytování: ${(noci ?? 0) * cena.castka} Kč`,
     zprava && `\nPoznámka:\n${zprava}`,
   ]
     .filter(Boolean)
     .join("\n");
 
-  const predmet = `Poptávka ${site.name} — ${jmeno}, ${prijezd} až ${odjezd}`;
+  const predmet = `Poptávka ${site.name} — ${jmeno.replace(/[\r\n]+/g, " ")}, ${prijezd} až ${odjezd}`;
   const apiKey = process.env.RESEND_API_KEY;
   const komu = process.env.POPTAVKY_KOMU ?? kontakt.email;
 
@@ -102,7 +90,7 @@ export async function odeslatPoptavku(
   // No provider yet: hand the message back so the browser can open the guest's
   // own mail client with everything already filled in. The form works on day
   // one; wiring Resend later changes nothing the visitor sees.
-  if (!apiKey) {
+  if (!apiKey || !process.env.POPTAVKY_ODESILATEL) {
     return {
       stav: "mailto",
       mailto: `mailto:${komu}?subject=${encodeURIComponent(
@@ -114,8 +102,7 @@ export async function odeslatPoptavku(
 
   try {
     const resend = new Resend(apiKey);
-    const odesilatel =
-      process.env.POPTAVKY_ODESILATEL ?? "Chata Seninka <onboarding@resend.dev>";
+    const odesilatel = process.env.POPTAVKY_ODESILATEL;
 
     const { error } = await resend.emails.send({
       from: odesilatel,
@@ -126,7 +113,7 @@ export async function odeslatPoptavku(
     });
 
     if (error) {
-      console.error("Resend odmítl poptávku:", error);
+      console.error("Resend odmítl poptávku:", error.name);
       return { stav: "chyba", zprava: chybovaHlaska() };
     }
 
@@ -134,8 +121,8 @@ export async function odeslatPoptavku(
       stav: "odeslano",
       zprava: "Poptávka odeslána. Ozveme se vám co nejdřív.",
     };
-  } catch (err) {
-    console.error("Odeslání poptávky selhalo:", err);
+  } catch {
+    console.error("Odeslání poptávky selhalo.");
     return { stav: "chyba", zprava: chybovaHlaska() };
   }
 }

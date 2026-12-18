@@ -13,7 +13,7 @@ export function HlavickaStranky({
 }) {
   return (
     <section className="mx-auto max-w-[92rem] px-5 pb-16 pt-28 sm:px-8 sm:pb-28 sm:pt-44 lg:px-12">
-      <span className="sr-only">{stitek}</span>
+      <span className="sen-chapter mb-6 block">{stitek}</span>
       <div className="grid gap-10 lg:grid-cols-[1.3fr_.7fr] lg:items-end lg:gap-20">
         <h1 className="max-w-[13ch] text-[clamp(3rem,13vw,7.8rem)] font-normal leading-[0.88] tracking-[-0.045em]">
           {nadpis}
